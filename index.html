@@ -81,7 +81,7 @@
 
   /* ---------- карточки ---------- */
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
-  a.card{
+  a.card,div.card{
     position:relative;display:flex;flex-direction:column;
     border:1px solid var(--line);border-radius:20px;overflow:hidden;
     background:linear-gradient(180deg,#11160f 0%,#0b0f0d 100%);
@@ -107,6 +107,20 @@
 
   .body{display:flex;flex-direction:column;flex:1;gap:12px;padding:22px 24px 26px}
   .title{font-family:var(--serif);font-weight:700;font-size:clamp(21px,2.3vw,28px);letter-spacing:.01em;line-height:1.15;margin:0}
+  .state{display:flex;align-items:center;gap:9px;margin:-4px 0 0;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#c9c4ad}
+  .st-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%}
+  .st-dot.live{background:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+  .st-dot.wip{background:transparent;border:1px solid #8a8f7f;box-shadow:0 0 0 4px rgba(255,255,255,.04)}
+
+  /* карточка «пока недоступна» */
+  div.card{cursor:default;animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:.18s}
+  .is-wip{border-color:rgba(236,232,218,.09)}
+  .is-wip .shot img{filter:grayscale(.6) brightness(.58);transform:none}
+  .is-wip .title{color:#c9c5b5}
+  .is-wip .tagline{color:#7d8277}
+  .is-wip .num,.is-wip .ver{opacity:.7}
+  .is-wip .tags li{color:#8f9384;border-color:rgba(236,232,218,.09)}
+  .play.soon{background:rgba(255,255,255,.07);color:#a9ad9e;font-weight:600;box-shadow:none;cursor:default}
   .tagline{margin:0;color:var(--dim);font-size:15px;line-height:1.55;text-wrap:pretty}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0;list-style:none}
   .tags li{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#cfc9b4;border:1px solid var(--line);padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.02)}
@@ -144,13 +158,13 @@
 
   <header class="top">
     <a class="brand" href="./">Глеб<i>·</i>игры</a>
-    <div class="status"><span class="dot"></span>2 игры · в браузере</div>
+    <div class="status"><span class="dot"></span>1 доступна · 1 в разработке</div>
   </header>
 
   <section class="hero">
     <p class="kicker">Санкт-Петербург · 2026</p>
     <h1>Мои <em>игры</em></h1>
-    <p class="lead">Две игры, сделанные с нуля. Открываются прямо в браузере — ни скачивать, ни регистрироваться не надо.</p>
+    <p class="lead">Две игры, сделанные с нуля. В LOST ISLAND уже можно играть в браузере, ХОЛЛОУ-КРИК пока в разработке.</p>
   </section>
 
   <div class="grid">
@@ -163,6 +177,7 @@
       </div>
       <div class="body">
         <h2 class="title">PROJECT: LOST ISLAND</h2>
+        <p class="state"><span class="st-dot live"></span>В разработке — играть уже можно</p>
         <p class="tagline">Выжить. Найти связь. Выяснить, что произошло. Экшен на острове: крюк, парашют, перестрелки и открытый мир.</p>
         <ul class="tags"><li>3D</li><li>Экшен</li><li>Открытый мир</li></ul>
         <span class="play">Играть
@@ -171,7 +186,7 @@
       </div>
     </a>
 
-    <a class="card" href="games/hollow-creek.html">
+    <div class="card is-wip" aria-disabled="true">
       <div class="shot">
         <picture><source srcset="img/hollow.webp" type="image/webp"><img src="img/hollow.jpg" width="960" height="540" decoding="async" alt="ХОЛЛОУ-КРИК — экран входа"></picture>
         <span class="ver">v0.18</span>
@@ -179,13 +194,12 @@
       </div>
       <div class="body">
         <h2 class="title">ХОЛЛОУ-КРИК</h2>
+        <p class="state"><span class="st-dot wip"></span>В разработке — пока недоступна</p>
         <p class="tagline">Дэнсон, 1904. Дело первое — «не ищи меня». Детектив по мотивам «Уэнсдей»: эхо-улики, подземелья, школа под вечным дождём.</p>
         <ul class="tags"><li>Детектив</li><li>Мистика</li><li>3D</li></ul>
-        <span class="play">Играть
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5-9-5.5z"/></svg>
-        </span>
+        <span class="play soon">Скоро</span>
       </div>
-    </a>
+    </div>
 
   </div>
 
