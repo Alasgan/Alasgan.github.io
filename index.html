@@ -4,73 +4,167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Глеб — игры</title>
+<meta name="description" content="Две игры, сделанные с нуля: PROJECT: LOST ISLAND и ХОЛЛОУ-КРИК. Играть прямо в браузере — без установки.">
+<meta name="theme-color" content="#07090a">
 <style>
+  /* ---------- шрифты (локальные, кириллица + латиница) ---------- */
+  @font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;
+    src:url('fonts/Manrope-cyrillic.woff2') format('woff2');
+    unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;
+    src:url('fonts/Manrope-latin.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;
+    src:url('fonts/PlayfairDisplay-cyrillic.woff2') format('woff2');
+    unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;
+    src:url('fonts/PlayfairDisplay-latin.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Playfair Display';font-style:italic;font-weight:700;font-display:swap;
+    src:url('fonts/PlayfairDisplay-italic-cyrillic.woff2') format('woff2');
+    unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:'Playfair Display';font-style:italic;font-weight:700;font-display:swap;
+    src:url('fonts/PlayfairDisplay-italic-latin.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
   :root{
-    --bg:#0a0c0a; --panel:#12160f; --line:#242b1e; --ink:#e9e6d8; --dim:#9aa08c;
-    --accent:#d9b45b;
+    --bg:#07090a;
+    --ink:#ece8da;
+    --dim:#9aa093;
+    --line:rgba(236,232,218,.13);
+    --gold:#e2b85c;
+    --gold-soft:rgba(226,184,92,.16);
+    --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+    --sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
   body{
-    background:radial-gradient(1200px 600px at 50% -10%, #1a2117 0%, var(--bg) 60%), var(--bg);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    margin:0;
     min-height:100vh;
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.5;
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(226,184,92,.13), transparent 62%),
+      radial-gradient(1100px 640px at 92% 4%, rgba(62,110,84,.20), transparent 66%),
+      radial-gradient(700px 500px at 50% 110%, rgba(226,184,92,.05), transparent 70%),
+      var(--bg);
     -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
-  .wrap{max-width:1120px;margin:0 auto;padding:64px 24px 80px}
-  header{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+  body::before{ /* лёгкое зерно */
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:34px 28px 56px}
+
+  /* ---------- шапка ---------- */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .brand{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+  .brand i{font-style:normal;color:var(--gold);margin:0 7px}
+  .status{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .status .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:74px 0 54px;max-width:820px}
+  .kicker{display:flex;align-items:center;gap:14px;margin:0 0 22px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  .kicker::before{content:"";width:34px;height:1px;background:var(--gold);opacity:.8}
   h1{
-    font-family:Georgia,"Times New Roman",serif;
-    font-weight:400;letter-spacing:.02em;font-size:clamp(30px,5vw,46px);margin:0
+    font-family:var(--serif);font-weight:700;
+    font-size:clamp(46px,8.6vw,104px);line-height:.94;letter-spacing:-.015em;
+    margin:0 0 26px;text-wrap:balance;
   }
-  h1 small{display:block;font-family:inherit;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:12px;font-weight:400}
-  .note{color:var(--dim);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+  h1 em{font-style:italic;color:var(--gold)}
+  .lead{max-width:520px;margin:0;font-size:clamp(15.5px,1.6vw,18px);line-height:1.6;color:#c9c6b6;text-wrap:pretty}
+
+  /* ---------- карточки ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
   a.card{
-    position:relative;display:block;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);
-    background:var(--panel);border:1px solid var(--line);
-    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
-    box-shadow:0 18px 40px rgba(0,0,0,.35);
+    position:relative;display:flex;flex-direction:column;
+    border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    background:linear-gradient(180deg,#11160f 0%,#0b0f0d 100%);
+    color:inherit;text-decoration:none;
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.9);
+    transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .35s ease,box-shadow .5s ease;
+    animation:rise .9s cubic-bezier(.2,.8,.2,1) both;
   }
-  a.card:hover{transform:translateY(-4px);border-color:#3a4630;box-shadow:0 26px 60px rgba(0,0,0,.5)}
-  a.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  a.card:nth-child(1){animation-delay:.08s}
+  a.card:nth-child(2){animation-delay:.18s}
+  a.card:hover{transform:translateY(-6px);border-color:rgba(226,184,92,.5);box-shadow:0 40px 90px -34px rgba(0,0,0,1),0 0 0 1px rgba(226,184,92,.12)}
+  a.card:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
   .shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
-  .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
   .shot picture{display:block;width:100%;height:100%}
-  a.card:hover .shot img{transform:scale(1.04)}
-  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(10,12,10,.92) 100%)}
-  .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px}
-  .title{
-    font-family:Georgia,"Times New Roman",serif;font-size:26px;letter-spacing:.03em;margin:0
-  }
-  .tagline{color:var(--dim);font-size:15px;line-height:1.5;margin:0;min-height:2.9em}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
-  .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#cfc9b4;border:1px solid var(--line);padding:4px 9px;border-radius:999px;background:#0e120c}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) brightness(.94);
+    transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .6s ease}
+  a.card:hover .shot img{transform:scale(1.055);filter:saturate(1.05) brightness(1)}
+  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,10,0) 42%,rgba(7,9,10,.88) 100%)}
+  .num{position:absolute;left:20px;bottom:12px;z-index:2;font-family:var(--serif);font-weight:700;font-size:44px;line-height:1;color:rgba(236,232,218,.92);text-shadow:0 2px 18px rgba(0,0,0,.6)}
+  .ver{position:absolute;right:16px;top:16px;z-index:2;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#f2e7c8;
+    padding:5px 10px;border-radius:999px;border:1px solid rgba(236,232,218,.22);background:rgba(7,9,10,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+  .body{display:flex;flex-direction:column;flex:1;gap:12px;padding:22px 24px 26px}
+  .title{font-family:var(--serif);font-weight:700;font-size:clamp(21px,2.3vw,28px);letter-spacing:.01em;line-height:1.15;margin:0}
+  .tagline{margin:0;color:var(--dim);font-size:15px;line-height:1.55;text-wrap:pretty}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0;list-style:none}
+  .tags li{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#cfc9b4;border:1px solid var(--line);padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.02)}
   .play{
-    margin-top:14px;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
-    background:var(--accent);color:#17130a;font-weight:600;font-size:15px;letter-spacing:.02em;
-    padding:11px 20px;border-radius:10px
+    margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;
+    padding:12px 22px;border:0;border-radius:999px;
+    background:var(--gold);color:#1a1407;font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.01em;
+    transition:background .25s ease,box-shadow .25s ease;
+    box-shadow:0 10px 30px -12px rgba(226,184,92,.7);
   }
-  .play svg{width:14px;height:14px}
-  footer{margin-top:48px;color:var(--dim);font-size:13px;letter-spacing:.06em;text-align:center}
-  @media (max-width:480px){ .wrap{padding:40px 16px 56px} .title{font-size:22px} }
+  .play svg{width:12px;height:12px;transition:transform .25s ease}
+  a.card:hover .play{background:#efc670;box-shadow:0 14px 36px -10px rgba(226,184,92,.9)}
+  a.card:hover .play svg{transform:translateX(2px)}
+
+  footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:52px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;letter-spacing:.04em}
+  footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid rgba(236,232,218,.22);transition:color .2s}
+  footer a:hover{color:var(--ink)}
+
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+  @media (max-width:760px){
+    .wrap{padding:26px 18px 44px}
+    .hero{padding:46px 0 38px}
+    .grid{grid-template-columns:1fr;gap:20px}
+    .num{font-size:36px}
+    footer{margin-top:36px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1><small>две игры, один клик</small>Мои игры</h1>
-    <div class="note">Играть в браузере</div>
+
+  <header class="top">
+    <a class="brand" href="./">Глеб<i>·</i>игры</a>
+    <div class="status"><span class="dot"></span>2 игры · в браузере</div>
   </header>
 
+  <section class="hero">
+    <p class="kicker">Санкт-Петербург · 2026</p>
+    <h1>Мои <em>игры</em></h1>
+    <p class="lead">Две игры, сделанные с нуля. Открываются прямо в браузере — ни скачивать, ни регистрироваться не надо.</p>
+  </section>
+
   <div class="grid">
+
     <a class="card" href="games/lost-island.html">
-      <div class="shot"><picture><source srcset="img/lost.webp" type="image/webp"><img src="img/lost.jpg" width="960" height="540" decoding="async" alt="PROJECT: LOST ISLAND — геймплей"></picture></div>
+      <div class="shot">
+        <picture><source srcset="img/lost.webp" type="image/webp"><img src="img/lost.jpg" width="960" height="540" decoding="async" alt="PROJECT: LOST ISLAND — геймплей"></picture>
+        <span class="ver">v1.78</span>
+        <span class="num">01</span>
+      </div>
       <div class="body">
         <h2 class="title">PROJECT: LOST ISLAND</h2>
         <p class="tagline">Выжить. Найти связь. Выяснить, что произошло. Экшен на острове: крюк, парашют, перестрелки и открытый мир.</p>
-        <div class="tags"><span class="tag">3D</span><span class="tag">Экшен</span><span class="tag">Открытый мир</span></div>
+        <ul class="tags"><li>3D</li><li>Экшен</li><li>Открытый мир</li></ul>
         <span class="play">Играть
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5-9-5.5z"/></svg>
         </span>
@@ -78,19 +172,27 @@
     </a>
 
     <a class="card" href="games/hollow-creek.html">
-      <div class="shot"><picture><source srcset="img/hollow.webp" type="image/webp"><img src="img/hollow.jpg" width="960" height="540" decoding="async" alt="ХОЛЛОУ-КРИК — экран входа"></picture></div>
+      <div class="shot">
+        <picture><source srcset="img/hollow.webp" type="image/webp"><img src="img/hollow.jpg" width="960" height="540" decoding="async" alt="ХОЛЛОУ-КРИК — экран входа"></picture>
+        <span class="ver">v0.18</span>
+        <span class="num">02</span>
+      </div>
       <div class="body">
         <h2 class="title">ХОЛЛОУ-КРИК</h2>
         <p class="tagline">Дэнсон, 1904. Дело первое — «не ищи меня». Детектив по мотивам «Уэнсдей»: эхо-улики, подземелья, школа под вечным дождём.</p>
-        <div class="tags"><span class="tag">Детектив</span><span class="tag">Мистика</span><span class="tag">3D</span></div>
+        <ul class="tags"><li>Детектив</li><li>Мистика</li><li>3D</li></ul>
         <span class="play">Играть
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5-9-5.5z"/></svg>
         </span>
       </div>
     </a>
+
   </div>
 
-  <footer>Глеб · Санкт-Петербург · 2026</footer>
+  <footer>
+    <span>Сделано в Санкт-Петербурге · 2026</span>
+    <a href="https://github.com/Alasgan" target="_blank" rel="noopener">GitHub</a>
+  </footer>
 </div>
 <script>
 document.querySelectorAll('a.card').forEach(function(a){
