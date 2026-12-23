@@ -37,6 +37,7 @@
   a.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
   .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+  .shot picture{display:block;width:100%;height:100%}
   a.card:hover .shot img{transform:scale(1.04)}
   .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(10,12,10,.92) 100%)}
   .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px}
@@ -65,7 +66,7 @@
 
   <div class="grid">
     <a class="card" href="games/lost-island.html">
-      <div class="shot"><img src="img/lost.jpg" alt="PROJECT: LOST ISLAND — геймплей"></div>
+      <div class="shot"><picture><source srcset="img/lost.webp" type="image/webp"><img src="img/lost.jpg" width="960" height="540" decoding="async" alt="PROJECT: LOST ISLAND — геймплей"></picture></div>
       <div class="body">
         <h2 class="title">PROJECT: LOST ISLAND</h2>
         <p class="tagline">Выжить. Найти связь. Выяснить, что произошло. Экшен на острове: крюк, парашют, перестрелки и открытый мир.</p>
@@ -77,7 +78,7 @@
     </a>
 
     <a class="card" href="games/hollow-creek.html">
-      <div class="shot"><img src="img/hollow.jpg" alt="ХОЛЛОУ-КРИК — экран входа"></div>
+      <div class="shot"><picture><source srcset="img/hollow.webp" type="image/webp"><img src="img/hollow.jpg" width="960" height="540" decoding="async" alt="ХОЛЛОУ-КРИК — экран входа"></picture></div>
       <div class="body">
         <h2 class="title">ХОЛЛОУ-КРИК</h2>
         <p class="tagline">Дэнсон, 1904. Дело первое — «не ищи меня». Детектив по мотивам «Уэнсдей»: эхо-улики, подземелья, школа под вечным дождём.</p>
@@ -91,5 +92,13 @@
 
   <footer>Глеб · Санкт-Петербург · 2026</footer>
 </div>
+<script>
+document.querySelectorAll('a.card').forEach(function(a){
+  a.addEventListener('click',function(){
+    var p=a.querySelector('.play');
+    if(p) p.textContent='Загружаем…';
+  });
+});
+</script>
 </body>
 </html>
