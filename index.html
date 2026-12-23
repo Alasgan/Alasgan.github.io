@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глеб — игры</title>
+<style>
+  :root{
+    --bg:#0a0c0a; --panel:#12160f; --line:#242b1e; --ink:#e9e6d8; --dim:#9aa08c;
+    --accent:#d9b45b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 50% -10%, #1a2117 0%, var(--bg) 60%), var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:64px 24px 80px}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:400;letter-spacing:.02em;font-size:clamp(30px,5vw,46px);margin:0
+  }
+  h1 small{display:block;font-family:inherit;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:12px;font-weight:400}
+  .note{color:var(--dim);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+  a.card{
+    position:relative;display:block;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);
+    background:var(--panel);border:1px solid var(--line);
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    box-shadow:0 18px 40px rgba(0,0,0,.35);
+  }
+  a.card:hover{transform:translateY(-4px);border-color:#3a4630;box-shadow:0 26px 60px rgba(0,0,0,.5)}
+  a.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+  a.card:hover .shot img{transform:scale(1.04)}
+  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(10,12,10,.92) 100%)}
+  .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px}
+  .title{
+    font-family:Georgia,"Times New Roman",serif;font-size:26px;letter-spacing:.03em;margin:0
+  }
+  .tagline{color:var(--dim);font-size:15px;line-height:1.5;margin:0;min-height:2.9em}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#cfc9b4;border:1px solid var(--line);padding:4px 9px;border-radius:999px;background:#0e120c}
+  .play{
+    margin-top:14px;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
+    background:var(--accent);color:#17130a;font-weight:600;font-size:15px;letter-spacing:.02em;
+    padding:11px 20px;border-radius:10px
+  }
+  .play svg{width:14px;height:14px}
+  footer{margin-top:48px;color:var(--dim);font-size:13px;letter-spacing:.06em;text-align:center}
+  @media (max-width:480px){ .wrap{padding:40px 16px 56px} .title{font-size:22px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><small>две игры, один клик</small>Мои игры</h1>
+    <div class="note">Играть в браузере</div>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="games/lost-island.html">
+      <div class="shot"><img src="img/lost.jpg" alt="PROJECT: LOST ISLAND — геймплей"></div>
+      <div class="body">
+        <h2 class="title">PROJECT: LOST ISLAND</h2>
+        <p class="tagline">Выжить. Найти связь. Выяснить, что произошло. Экшен на острове: крюк, парашют, перестрелки и открытый мир.</p>
+        <div class="tags"><span class="tag">3D</span><span class="tag">Экшен</span><span class="tag">Открытый мир</span></div>
+        <span class="play">Играть
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5-9-5.5z"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <a class="card" href="games/hollow-creek.html">
+      <div class="shot"><img src="img/hollow.jpg" alt="ХОЛЛОУ-КРИК — экран входа"></div>
+      <div class="body">
+        <h2 class="title">ХОЛЛОУ-КРИК</h2>
+        <p class="tagline">Дэнсон, 1904. Дело первое — «не ищи меня». Детектив по мотивам «Уэнсдей»: эхо-улики, подземелья, школа под вечным дождём.</p>
+        <div class="tags"><span class="tag">Детектив</span><span class="tag">Мистика</span><span class="tag">3D</span></div>
+        <span class="play">Играть
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5-9-5.5z"/></svg>
+        </span>
+      </div>
+    </a>
+  </div>
+
+  <footer>Глеб · Санкт-Петербург · 2026</footer>
+</div>
+</body>
+</html>
