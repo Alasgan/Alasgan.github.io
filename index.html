@@ -6,6 +6,15 @@
 <title>Глеб — игры</title>
 <meta name="description" content="Две игры, сделанные с нуля: PROJECT: LOST ISLAND и ХОЛЛОУ-КРИК. Играть прямо в браузере — без установки.">
 <meta name="theme-color" content="#07090a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Глеб — игры">
+<meta property="og:title" content="Глеб — игры">
+<meta property="og:description" content="Две игры, сделанные с нуля: PROJECT: LOST ISLAND и ХОЛЛОУ-КРИК. Играть прямо в браузере — без установки.">
+<meta property="og:url" content="https://alasgan.github.io/">
+<meta property="og:image" content="https://alasgan.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="favicon-16.png" sizes="16x16">
@@ -28,9 +37,6 @@
   @font-face{font-family:'Playfair Display';font-style:italic;font-weight:700;font-display:swap;
     src:url('fonts/PlayfairDisplay-italic-cyrillic.woff2') format('woff2');
     unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-  @font-face{font-family:'Playfair Display';font-style:italic;font-weight:700;font-display:swap;
-    src:url('fonts/PlayfairDisplay-italic-latin.woff2') format('woff2');
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
   :root{
     --bg:#07090a;
@@ -176,7 +182,7 @@
 
     <a class="card" href="games/lost-island.html">
       <div class="shot">
-        <picture><source srcset="img/lost.webp" type="image/webp"><img src="img/lost.jpg" width="1024" height="576" decoding="async" alt="PROJECT: LOST ISLAND — выживший на утёсе, вдали парашют и обломки самолёта"></picture>
+        <picture><source type="image/webp" srcset="img/lost-480.webp 480w, img/lost-640.webp 640w, img/lost-768.webp 768w, img/lost.webp 1024w" sizes="(max-width: 760px) calc(100vw - 36px), 500px"><img src="img/lost.jpg" width="1024" height="576" decoding="async" alt="PROJECT: LOST ISLAND — выживший на утёсе, вдали парашют и обломки самолёта"></picture>
         <span class="ver">v1.78</span>
         <span class="num">01</span>
       </div>
@@ -193,7 +199,7 @@
 
     <div class="card is-wip" aria-disabled="true">
       <div class="shot">
-        <picture><source srcset="img/hollow.webp" type="image/webp"><img src="img/hollow.jpg" width="1024" height="576" decoding="async" alt="ХОЛЛОУ-КРИК — парень с фонарём у ворот пансиона"></picture>
+        <picture><source type="image/webp" srcset="img/hollow-480.webp 480w, img/hollow-640.webp 640w, img/hollow-768.webp 768w, img/hollow.webp 1024w" sizes="(max-width: 760px) calc(100vw - 36px), 500px"><img src="img/hollow.jpg" width="1024" height="576" decoding="async" alt="ХОЛЛОУ-КРИК — парень с фонарём у ворот пансиона"></picture>
         <span class="ver">v0.18</span>
         <span class="num">02</span>
       </div>
@@ -214,6 +220,13 @@
 </div>
 <script>
 document.querySelectorAll('a.card').forEach(function(a){
+  var started=false;
+  function prefetch(){
+    if(started) return; started=true;
+    var l=document.createElement('link'); l.rel='prefetch'; l.href=a.getAttribute('href'); document.head.appendChild(l);
+  }
+  a.addEventListener('pointerenter', prefetch, {once:true});
+  a.addEventListener('touchstart', prefetch, {once:true, passive:true});
   a.addEventListener('click',function(){
     var p=a.querySelector('.play');
     if(p) p.textContent='Загружаем…';
