@@ -72,14 +72,14 @@
   .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:34px 28px 56px}
 
   /* ---------- шапка ---------- */
-  .top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
   .brand{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:.02em;color:var(--ink);text-decoration:none}
   .brand i{font-style:normal;color:var(--gold);margin:0 7px}
   .status{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
   .status .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
 
   /* ---------- hero ---------- */
-  .hero{padding:74px 0 54px;max-width:820px}
+  .hero{padding:74px 0 54px;max-width:820px;animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:.05s}
   .kicker{display:flex;align-items:center;gap:14px;margin:0 0 22px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
   .kicker::before{content:"";width:34px;height:1px;background:var(--gold);opacity:.8}
   h1{
