@@ -1,5 +1,5 @@
 // Service worker «Эпические раздачи» — GitHub Pages копия приложения (/razdachi/app/)
-const VER = 'epic-gh-v1';
+const VER = 'epic-gh-v2';
 const BASE = new URL('./', self.location).pathname;   // /razdachi/app/
 const SHELL = [
   './',
@@ -41,32 +41,29 @@ self.addEventListener('fetch', (e) => {
 
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
+      const c = await caches.open(VER);
+      const hit = await c.match(BASE);
+      if (hit) {
+        (async () => { try { const r = await fetch(req); if (r && r.ok) await c.put(BASE, r.clone()); } catch (err) {} })();
+        return hit;
+      }
       try {
         const res = await fetch(req);
-        if (res && res.ok) { const c = await caches.open(VER); c.put(BASE, res.clone()); }
+        if (res && res.ok) c.put(BASE, res.clone());
         return res;
-      } catch (err) {
-        const c = await caches.open(VER);
-        const hit = await c.match(BASE);
-        if (hit) return hit;
-        throw err;
-      }
+      } catch (err) { throw err; }
     })());
     return;
   }
 
   if (isData) {
     e.respondWith((async () => {
-      try {
-        const res = await fetch(req);
-        if (res && res.ok) { const c = await caches.open(VER); c.put(p, res.clone()); }
-        return res;
-      } catch (err) {
-        const c = await caches.open(VER);
-        const hit = await c.match(p);
-        if (hit) return hit;
-        throw err;
-      }
+      const c = await caches.open(VER);
+      const hit = await c.match(p);
+      const net = fetch(req).then((r) => { if (r && r.ok) c.put(p, r.clone()); return r; }).catch(() => null);
+      if (!hit) { const r = await net; if (r) return r; return new Response(p.indexOf('now') >= 0 ? '{"now":[],"next":[]}' : '[]', {headers: {'Content-Type': 'application/json'}}); }
+      const r = await Promise.race([net, new Promise((res) => setTimeout(() => res(null), 2500))]);
+      return r || hit;
     })());
     return;
   }
