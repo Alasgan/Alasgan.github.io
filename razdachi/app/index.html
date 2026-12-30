@@ -300,8 +300,7 @@ html[data-theme="classic"] .sheet-box{background:#161920}
     <div><div class="dr-title">Эпические раздачи</div><div class="dr-sub">neon edition</div></div>
   </div>
   <nav class="dr-nav">
-    <button class="dr-item" data-go="home">⚡ <span>Сейчас</span></button>
-    <button class="dr-item" data-go="next">⏭ <span>Дальше</span></button>
+    <button class="dr-item" data-go="home">🏠 <span>Главная</span></button>
     <button class="dr-item" data-go="hist">📜 <span>История раздач</span></button>
     <div class="dr-sep">полка</div>
     <button class="dr-item" data-go="want">♥ <span>Хочу</span><b id="drWant"></b></button>
@@ -840,8 +839,7 @@ document.getElementById('xferLoad').addEventListener('click', () => {
   document.querySelectorAll('.dr-item[data-go]').forEach(b => b.addEventListener('click', () => {
     const go = b.dataset.go;
     window._drawerSet(false);
-    const goView = (go === 'next') ? 'home' : go;
-    setTimeout(() => { showView(goView); if (go === 'next'){ const el = document.getElementById('next'); if (el && el.style.display !== 'none' && (el.textContent || '').trim()) el.scrollIntoView({behavior:'smooth', block:'center'}); } }, 170);
+    setTimeout(() => { showView(go); }, 170);
   }));
   const bh = document.getElementById('brandHome');
   if (bh) bh.addEventListener('click', e => { e.preventDefault(); showView('home'); });
@@ -853,8 +851,7 @@ function showView(v){
   const map = { home: 'vHome', hist: 'vHist', want: 'vWant', got: 'vGot' };
   for (const k in map){ const el = document.getElementById(map[k]); if (el) el.hidden = (k !== v); }
   document.querySelectorAll('.dr-item[data-go]').forEach(b => {
-    const g = b.dataset.go;
-    b.classList.toggle('on', g === v || (v === 'home' && g === 'home'));
+    b.classList.toggle('on', b.dataset.go === v);
   });
   if (v === 'hist') render();
   if (v === 'want') renderWantPage();
