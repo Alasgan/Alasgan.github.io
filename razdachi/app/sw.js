@@ -1,5 +1,7 @@
 // Service worker «Эпические раздачи» — GitHub Pages копия приложения (/razdachi/app/)
-const VER = 'epic-gh-v2';
+// Оболочка — в epic-gh-shell, данные — в epic-gh-data (переживают обновления SW).
+const VER = 'epic-gh-shell';
+const DATA = 'epic-gh-data';
 const BASE = new URL('./', self.location).pathname;   // /razdachi/app/
 const SHELL = [
   './',
@@ -26,7 +28,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== VER) await caches.delete(k);
+    for (const k of await caches.keys()) if (k !== VER && k !== DATA) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -43,27 +45,24 @@ self.addEventListener('fetch', (e) => {
     e.respondWith((async () => {
       const c = await caches.open(VER);
       const hit = await c.match(BASE);
-      if (hit) {
-        (async () => { try { const r = await fetch(req); if (r && r.ok) await c.put(BASE, r.clone()); } catch (err) {} })();
-        return hit;
-      }
-      try {
-        const res = await fetch(req);
-        if (res && res.ok) c.put(BASE, res.clone());
-        return res;
-      } catch (err) { throw err; }
+      const net = fetch(req).then((r) => { if (r && r.ok) c.put(BASE, r.clone()); return r; }).catch(() => null);
+      if (hit) return hit;
+      const r = await net;
+      if (r) return r;
+      return new Response('<!doctype html><meta charset="utf-8"><body style="background:#05060a;color:#e9f3ff;font-family:system-ui;padding:24px">Нет сети</body>', {status: 503, headers: {'Content-Type': 'text/html; charset=utf-8'}});
     })());
     return;
   }
 
   if (isData) {
     e.respondWith((async () => {
-      const c = await caches.open(VER);
+      const c = await caches.open(DATA);
       const hit = await c.match(p);
       const net = fetch(req).then((r) => { if (r && r.ok) c.put(p, r.clone()); return r; }).catch(() => null);
-      if (!hit) { const r = await net; if (r) return r; return new Response(p.indexOf('now') >= 0 ? '{"now":[],"next":[]}' : '[]', {headers: {'Content-Type': 'application/json'}}); }
-      const r = await Promise.race([net, new Promise((res) => setTimeout(() => res(null), 2500))]);
-      return r || hit;
+      const r = await Promise.race([net, new Promise((res) => setTimeout(() => res(null), 3000))]);
+      if (r) return r;
+      if (hit) return hit;
+      return new Response(p.indexOf('now') >= 0 ? '{"now":[],"next":[]}' : '[]', {headers: {'Content-Type': 'application/json'}});
     })());
     return;
   }
