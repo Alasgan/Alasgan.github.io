@@ -19,11 +19,20 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(VER)
-      .then((c) => Promise.allSettled(SHELL.map((u) => c.add(new Request(u)))))
-      .then(() => self.skipWaiting())
-  );
+  e.waitUntil((async () => {
+    const c = await caches.open(VER);
+    await Promise.allSettled(SHELL.map((u) => c.add(new Request(u))));
+    try {
+      const d = await caches.open(DATA);
+      for (const p of ['../now.json', '../history.json']) {
+        const key = new URL(p, self.location).pathname;
+        if (await d.match(key)) continue;
+        const r = await fetch(p, {cache: 'no-store'});
+        if (r && r.ok) await d.put(key, r.clone());
+      }
+    } catch (err) {}
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (e) => {
