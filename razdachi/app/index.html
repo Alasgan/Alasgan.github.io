@@ -333,6 +333,7 @@ html[data-theme="classic"] .sheet-box{background:#161920}
     <h3>Настройки</h3>
     <div class="setrow"><span>Тема</span><div class="seg"><button data-theme="neon">Неон</button><button data-theme="classic">Классика</button></div></div>
     <div class="setrow"><span>Вид истории</span><div class="seg"><button id="setList">Список</button><button id="setCards">Карточки</button></div></div>
+    <div class="setrow"><span>Уведомления</span><button class="mbtn" id="notifBtn" style="flex:none;padding:6px 12px;font-size:12.5px">…</button></div>
     <div class="mbtns"><button class="mbtn" id="setClose">Закрыть</button></div>
   </div>
 </div>
@@ -947,6 +948,53 @@ window.addEventListener('hashchange', () => { const h = (location.hash || '').re
   [setM, aboutM].forEach(m => m.addEventListener('click', e => { if (e.target === m) m.style.display = 'none'; }));
 })();
 
+
+
+// ---------- ВЕБ-ПУШ УВЕДОМЛЕНИЯ ----------
+(function(){
+  const btn = document.getElementById('notifBtn');
+  if (!btn) return;
+  const PUB = 'BBQPBkYqJjVrbCdPzHwRVqFPZScoGKeZk5cA-nGGkszCYfbEFntwPplgI5P_-r_uFDE8qh6tpUu2be_nUNuMv4w';
+  const API = 'https://epic.razd1.workers.dev/api/push/';
+  function b64u8(str){ const pad = '='.repeat((4 - str.length % 4) % 4); const b = atob((str + pad).replace(/-/g, '+').replace(/_/g, '/')); const out = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) out[i] = b.charCodeAt(i); return out; }
+  const supported = ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window);
+  async function state(){
+    if (!supported) return 'unsupported';
+    if (Notification.permission === 'denied') return 'denied';
+    try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (sub) return 'on'; } catch(e){}
+    return Notification.permission === 'granted' ? 'off' : 'prompt';
+  }
+  async function paint(){
+    const st = await state();
+    btn.textContent = st === 'on' ? 'Выключить' : (st === 'denied' ? 'Запрещено' : (st === 'unsupported' ? 'Недоступно' : 'Включить'));
+    btn.disabled = (st === 'denied' || st === 'unsupported');
+  }
+  btn.addEventListener('click', async () => {
+    try {
+      const st = await state();
+      if (st === 'on') {
+        const reg = await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.getSubscription();
+        if (sub) {
+          try { await fetch(API + 'unsubscribe', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({endpoint: sub.endpoint})}); } catch(e){}
+          await sub.unsubscribe();
+        }
+        toast('Уведомления выключены');
+      } else {
+        const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+        if (perm !== 'granted') { toast('Разрешение на уведомления не выдано'); paint(); return; }
+        const reg = await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64u8(PUB)});
+        const j = sub.toJSON ? sub.toJSON() : JSON.parse(JSON.stringify(sub)); j.src = location.origin;
+        const r = await fetch(API + 'subscribe', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(j)});
+        const d = await r.json().catch(() => ({}));
+        toast(d && d.ok ? 'Уведомления включены ✓' : 'Не удалось подписаться на уведомления');
+      }
+    } catch (e) { console.warn('push', e); toast('Не получилось: ' + ((e && e.message) || 'ошибка').slice(0, 60)); }
+    paint();
+  });
+  paint();
+})();
 
 </script>
 </body>

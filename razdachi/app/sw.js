@@ -87,3 +87,32 @@ self.addEventListener('fetch', (e) => {
     return res;
   })());
 });
+
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: 'Эпические раздачи', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Эпические раздачи', {
+    body: d.body || '',
+    icon: '../icon-192.png',
+    badge: '../favicon-32.png',
+    tag: d.tag || 'epic',
+    renotify: true,
+    data: { url: d.data && d.data.url ? d.data.url : (d.url || '/razdachi/app/') }
+  }));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const u = (e.notification.data && e.notification.data.url) || '/razdachi/app/';
+  e.waitUntil((async () => {
+    const cls = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of cls) {
+      if ('focus' in c) {
+        try { await c.focus(); } catch (err) {}
+        if (c.navigate) { try { await c.navigate(u); } catch (err) {} }
+        return;
+      }
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(u);
+  })());
+});
