@@ -182,6 +182,8 @@ html[data-theme="classic"] .btn{background:var(--acc);box-shadow:none}
 .badge{font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;background:rgba(92,255,157,.10);color:var(--ok)}
 .badge.mc{background:rgba(37,232,255,.10);color:var(--c1)}
 .badge.ep{background:rgba(138,92,255,.16);color:#b6a4ff}
+.badge.n{background:rgba(255,92,126,.14);color:#ff8b9c}
+.badge.n.rep{background:rgba(255,196,92,.14);color:#ffcf6e}
 .mob{font-size:11px;opacity:.8}
 .arrow{flex:none;color:var(--c1);font-size:15px;opacity:.8}
 .empty{color:var(--muted);padding:16px 2px;font-size:14px;display:none}
@@ -650,7 +652,8 @@ function render(){
   const html2 = [];
   const htmlArr = rows.slice(0, shown).map(r => {
     const badges = (r.st ? `<span class="badge" title="Рейтинг SteamDB: доля положительных отзывов, % (не количество отзывов)">Steam ${r.st}%</span>` : '') + (r.mc ? `<span class="badge mc" title="Metacritic: средний балл прессы из 100">MC ${r.mc}</span>` : '') + (r.ep ? `<span class="badge ep" title="Рейтинг Epic Games Store: средняя оценка игроков, из 5">★ ${r.ep}</span>` : '');
-    const meta = `<span>${fmtDate(r.d)}</span>${r.m ? '<span class="mob" title="Раздача на телефон">📱</span>' : '<span class="mob" title="Раздача на ПК">💻</span>'}${badges}`;
+    const note = r.n ? `<span class="badge n${r.n.indexOf('перевып') === 0 ? ' rep' : ''}" title="${r.n.indexOf('перевып') === 0 ? 'Игра перевыпущена — ссылка ведёт на новую версию' : 'Больше не продаётся в Epic Games Store'}">${esc(r.n)}</span>` : '';
+    const meta = `<span>${fmtDate(r.d)}</span>${r.m ? '<span class="mob" title="Раздача на телефон">📱</span>' : '<span class="mob" title="Раздача на ПК">💻</span>'}${note}${badges}`;
     const id = gid(r);
     const acts = `<span class="acts"><button class="act${shelf.want[id] ? ' on' : ''}" data-a="want" data-id="${id}" title="Хочу" aria-label="Хочу">♥</button><button class="act got${shelf.got[id] ? ' on' : ''}" data-a="got" data-id="${id}" title="Забрал" aria-label="Забрал">✓</button></span>`;
     if (listView === 'cards'){
@@ -880,7 +883,8 @@ function shelfLast(kind){
 function shelfRow(r, kind){
   const id = gid(r);
   const badges = (r.st ? `<span class="badge" title="Steam: доля положительных отзывов">Steam ${r.st}%</span>` : '') + (r.mc ? `<span class="badge mc" title="Metacritic из 100">MC ${r.mc}</span>` : '') + (r.ep ? `<span class="badge ep" title="Оценка в Epic из 5">★ ${r.ep}</span>` : '');
-  const meta = `<span>${fmtDate(r.d)}</span>${r.m ? '<span class="mob" title="Раздача на телефон">📱</span>' : '<span class="mob" title="Раздача на ПК">💻</span>'}${badges}`;
+  const note = r.n ? `<span class="badge n${r.n.indexOf('перевып') === 0 ? ' rep' : ''}" title="${r.n.indexOf('перевып') === 0 ? 'Игра перевыпущена — ссылка ведёт на новую версию' : 'Больше не продаётся в Epic Games Store'}">${esc(r.n)}</span>` : '';
+  const meta = `<span>${fmtDate(r.d)}</span>${r.m ? '<span class="mob" title="Раздача на телефон">📱</span>' : '<span class="mob" title="Раздача на ПК">💻</span>'}${note}${badges}`;
   const inner = `<div class="it-main"><div class="it-t">${esc(r.t)}</div><div class="it-m">${meta}</div></div>${r.u ? '<span class="arrow">↗</span>' : ''}`;
   const link = r.u ? `<a class="it-link" href="${esc(locate(r.u))}" target="_blank" rel="noopener">${inner}</a>` : `<div class="it-link">${inner}</div>`;
   const act = (kind === 'want')
