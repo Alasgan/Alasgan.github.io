@@ -443,6 +443,25 @@ async function loadNow(){
   try { const r = await fetch('../now.json?v=' + Date.now(), {cache:'no-store'}); nowData = await r.json(); renderNow(); } catch(e){ console.log('now.json', e); }
 }
 
+let _histTryT = null;
+async function loadHistory(){
+  try {
+    const r = await fetch('../history.json', {cache:'no-store'});
+    const d = await r.json();
+    if (!Array.isArray(d) || !d.length) throw new Error('empty history');
+    DATA = d;
+    document.getElementById('total').textContent = DATA.length + ' записей с 2018 года';
+    shelfMigrate();
+    buildFilters(); buildChips(); render(); renderShelves(); checkWish();
+    if (nowData) renderNow();
+    clearTimeout(_histTryT); _histTryT = null;
+  } catch(e){
+    console.log('history.json', e);
+    clearTimeout(_histTryT);
+    _histTryT = setTimeout(loadHistory, 20000);   // нет сети/пусто — попробуем ещё через 20 с
+  }
+}
+
 let _toastT = null;
 function toast(msg){
   let el = document.getElementById('toast');
@@ -810,14 +829,7 @@ document.getElementById('xferLoad').addEventListener('click', () => {
   const sl = await shelfLoad(); if (sl && typeof sl === 'object'){ shelf.got = sl.got || {}; shelf.want = sl.want || {}; shelf.cw = Array.isArray(sl.cw) ? sl.cw : []; }
   loadNow().then(checkWish);
   setInterval(loadNow, 30000);
-  try {
-    const r = await fetch('../history.json', {cache:'no-store'});
-    DATA = await r.json();
-    document.getElementById('total').textContent = DATA.length + ' записей с 2018 года';
-    shelfMigrate();
-    buildFilters(); buildChips(); render(); checkWish();
-    if (nowData) renderNow();  // шапка могла отрисоваться до загрузки истории — перерисовать с «уже раздавали»/бейджами
-  } catch(e){ console.log('history.json', e); document.getElementById('empty').style.display='block'; }
+  loadHistory();
   showView((location.hash||'').replace('#','') || 'home');
 })();
 
