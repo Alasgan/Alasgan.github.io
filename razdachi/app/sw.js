@@ -93,8 +93,8 @@ self.addEventListener('push', (e) => {
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: 'Эпические раздачи', body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Эпические раздачи', {
     body: d.body || '',
-    icon: '../icon-192.png',
-    badge: '../favicon-32.png',
+    icon: '../icon-192.png?v=2',
+    badge: '../favicon-32.png?v=2',
     tag: d.tag || 'epic',
     renotify: true,
     data: { url: d.data && d.data.url ? d.data.url : (d.url || '/razdachi/app/') }
