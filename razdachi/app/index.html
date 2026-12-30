@@ -232,6 +232,9 @@ html[data-theme="classic"] .sheet-box{background:#161920}
 .card .acts{position:absolute;top:6px;right:6px}
 .card .act{width:27px;height:27px;border-radius:8px;background:rgba(5,6,10,.72);font-size:12.5px}
 
+
+.dr-item.on{background:rgba(37,232,255,.12);border-color:var(--line);color:var(--c1)}
+.view[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -242,36 +245,49 @@ html[data-theme="classic"] .sheet-box{background:#161920}
     <span class="tag">neon</span>
   </header>
 
-  <div class="wish" id="wishBanner"></div>
-  <div class="lbl"><i></i>сейчас бесплатно</div>
-  <div id="now"></div>
-  <div id="next" class="next" style="display:none"></div>
+  <section class="view" id="vHome">
+    <div class="wish" id="wishBanner"></div>
+    <div class="lbl"><i></i>сейчас бесплатно</div>
+    <div id="now"></div>
+    <div id="next" class="next" style="display:none"></div>
+  </section>
 
-  <button class="more" id="showHist">📜 Раскрыть историю раздач</button>
-  <div id="histWrap" hidden>
-  <div class="sec" id="hist"><h2>История раздач</h2><small id="total"></small><button class="viewbtn" id="viewBtn" title="Вид: список или карточки">▦ Карточки</button></div>
-  <div class="ctl">
-    <label class="search">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-      <input id="q" type="search" placeholder="Найти игру…" autocomplete="off">
-    </label>
-  </div>
-  <div class="addbox" id="addBox">
-    <div class="addrow"><span id="addTxt"></span><button class="addbtn" id="addBtn">♥ В хочу</button></div>
-    <div class="sugs" id="sugs"></div>
-  </div>
-  <div class="filters">
-    <button class="fbtn" id="platBtn">Все платформы ▾</button>
-    <button class="fbtn" id="yearBtn">Все годы ▾</button>
-    <button class="fbtn" id="sortBtn">по дате ▾</button>
-  </div>
-  <div class="chips" id="chips"></div>
-  <div class="cnt" id="cnt"></div>
-  <div class="legend" id="legend">Оценки: <b>Steam 96%</b> — доля положительных отзывов игроков в Steam · <b>MC 88</b> — средний балл Metacritic из 100 · <b>★ 4.7</b> — оценка в Epic Games Store из 5</div>
-  <div class="list" id="list"></div>
-  <div class="empty" id="empty">Ничего не нашлось</div>
-  <button class="more" id="hideHist">Свернуть историю</button>
-  </div><!-- /histWrap -->
+  <section class="view" id="vHist" hidden>
+    <div class="sec" id="hist"><h2>История раздач</h2><small id="total"></small><button class="viewbtn" id="viewBtn" title="Вид: список или карточки">▦ Карточки</button></div>
+    <div class="ctl">
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input id="q" type="search" placeholder="Найти игру…" autocomplete="off">
+      </label>
+    </div>
+    <div class="addbox" id="addBox">
+      <div class="addrow"><span id="addTxt"></span><button class="addbtn" id="addBtn">♥ В хочу</button></div>
+      <div class="sugs" id="sugs"></div>
+    </div>
+    <div class="filters">
+      <button class="fbtn" id="platBtn">Все платформы ▾</button>
+      <button class="fbtn" id="yearBtn">Все годы ▾</button>
+      <button class="fbtn" id="sortBtn">по дате ▾</button>
+    </div>
+    <div class="chips" id="chips" hidden></div>
+    <div class="cnt" id="cnt"></div>
+    <div class="legend" id="legend">Оценки: <b>Steam 96%</b> — доля положительных отзывов игроков в Steam · <b>MC 88</b> — средний балл Metacritic из 100 · <b>★ 4.7</b> — оценка в Epic Games Store из 5</div>
+    <div class="list" id="list"></div>
+    <div class="empty" id="empty">Ничего не нашлось</div>
+  </section>
+
+  <section class="view" id="vWant" hidden>
+    <div class="sec"><h2>♥ Хочу</h2><small id="wantCnt"></small></div>
+    <div class="list" id="wantList"></div>
+    <div class="empty" id="wantEmpty">Пока пусто — жми ♥ у игры в истории раздач</div>
+  </section>
+
+  <section class="view" id="vGot" hidden>
+    <div class="sec"><h2>✓ Забрал</h2><small id="gotCnt"></small></div>
+    <div class="list" id="gotList"></div>
+    <div class="empty" id="gotEmpty">Пока пусто — жми ✓ у игры, когда заберёшь её в Epic</div>
+  </section>
+
   <div class="foot">Данные: Epic Games Store · обновляется каждый час<br><a href="#" id="xferLink" style="color:var(--muted)">⇄ перенести полку между браузером и Telegram</a><div id="installRow" style="display:none;margin-top:8px"><a href="#" id="installLink" style="color:var(--c1)">⬇️ Установить приложение</a></div><div id="iosHint" style="display:none;margin-top:8px;color:var(--muted)">Установить на iPhone: «Поделиться» → «На экран „Домой“»</div></div>
 </div>
 
@@ -282,7 +298,7 @@ html[data-theme="classic"] .sheet-box{background:#161920}
     <div><div class="dr-title">Эпические раздачи</div><div class="dr-sub">neon edition</div></div>
   </div>
   <nav class="dr-nav">
-    <button class="dr-item" data-go="now">⚡ <span>Сейчас</span></button>
+    <button class="dr-item" data-go="home">⚡ <span>Сейчас</span></button>
     <button class="dr-item" data-go="next">⏭ <span>Дальше</span></button>
     <button class="dr-item" data-go="hist">📜 <span>История раздач</span></button>
     <div class="dr-sep">полка</div>
@@ -397,7 +413,6 @@ function renderNow(){
         <div class="bar"><i id="bar" style="width:${pct}%"></i></div>
       </div>
       <a class="btn" id="btnTake" href="${esc(locate(c.url))}" target="_blank" rel="noopener">Забрать в Epic ↗</a>
-      <a class="histlink" href="#hist" onclick="openHist();document.querySelector('.sec').scrollIntoView({behavior:'smooth'});return false;">вся история раздач ↓</a>
     </div></div>`;
   // в один слот бывает 2–3 игры — остальные показываем компактными строками под карточкой
   const restNow = nowData.now.slice(1);
@@ -440,7 +455,7 @@ function markGotGame(c){
   const day = String(c.start || '').slice(0, 10);
   let rows = DATA.filter(r => r.t.toLowerCase() === low);
   let hit = rows.find(r => r.d === day) || rows[0];
-  if (hit){ shelf.got[gid(hit)] = 1; shelfSave(); syncShelfChips(); render(); toast('✓ Записал в «Забрал»: ' + hit.t); }
+  if (hit){ shelf.got[gid(hit)] = 1; shelfSave(); syncShelfChips(); render(); renderShelves(); toast('✓ Записал в «Забрал»: ' + hit.t); }
   else { toast('✓ Забрал — но в истории эту игру ещё не загрузили'); }
 }
 function markCurrentGot(){
@@ -493,7 +508,7 @@ function shelfToggle(id, kind){
   const was = !!shelf[kind][id];
   delete shelf.got[id]; delete shelf.want[id];
   if (!was) shelf[kind][id] = 1;
-  shelfSave(); syncShelfChips(); render(); checkWish();
+  shelfSave(); syncShelfChips(); render(); renderShelves(); checkWish();
 }
 const nGot = () => Object.keys(shelf.got).length, nWant = () => Object.keys(shelf.want).length + ((shelf.cw || []).length);
 let _migMap = null;
@@ -511,10 +526,7 @@ function shelfMigrate(){
   if (ch) shelfSave();
 }
 
-function openHist(){
-  const w = document.getElementById('histWrap');
-  if (w && w.hidden){ w.hidden = false; const b = document.getElementById('showHist'); if (b) b.style.display = 'none'; }
-}
+function openHist(){ showView('hist'); }
 function setViewBtn(){ const v = document.getElementById('viewBtn'); if (v) v.textContent = listView === 'cards' ? '☰ Список' : '▦ Карточки'; }
 (function(){
   const vb = document.getElementById('viewBtn');
@@ -711,7 +723,7 @@ function addWishName(nm){
   const hit = DATA.find(r => r.t.toLowerCase() === low);
   if (hit){ shelfToggle(gid(hit), 'want'); }
   else if (!(shelf.cw || []).some(c => String(c.t).toLowerCase() === low)){
-    shelf.cw = shelf.cw || []; shelf.cw.push({ id: HASH('c|' + low), t: nm }); shelfSave(); syncShelfChips(); render();
+    shelf.cw = shelf.cw || []; shelf.cw.push({ id: HASH('c|' + low), t: nm }); shelfSave(); syncShelfChips(); render(); renderShelves();
   }
   document.getElementById('q').value = ''; document.getElementById('addBox').style.display = 'none';
   document.getElementById('sugs').innerHTML = ''; render();
@@ -762,7 +774,7 @@ document.getElementById('xferLoad').addEventListener('click', () => {
     const inc = JSON.parse(txt);
     shelf = shelfMerge(shelf, inc);
     shelfMigrate();
-    shelfSave(); syncShelfChips(); render(); checkWish();
+    shelfSave(); syncShelfChips(); render(); renderShelves(); checkWish();
     xm.style.display = 'none'; toast('Полка объединена ✓');
   } catch(e){ toast('Не похоже на JSON полки — скопируй текст целиком'); }
 });
@@ -805,35 +817,98 @@ document.getElementById('xferLoad').addEventListener('click', () => {
     buildFilters(); buildChips(); render(); checkWish();
     if (nowData) renderNow();  // шапка могла отрисоваться до загрузки истории — перерисовать с «уже раздавали»/бейджами
   } catch(e){ console.log('history.json', e); document.getElementById('empty').style.display='block'; }
+  showView((location.hash||'').replace('#','') || 'home');
 })();
+
 
 
 // ---------- ШТОРКА СЛЕВА ----------
 (function(){
   const dr = document.getElementById('drawer'), bg = document.getElementById('drawerBg'), btn = document.getElementById('menuBtn');
   let open = false;
-  function set(o){
+  window._drawerSet = function(o){
     open = !!o;
     dr.classList.toggle('open', open); bg.classList.toggle('open', open); btn.classList.toggle('x', open);
     dr.setAttribute('aria-hidden', open ? 'false' : 'true');
     document.body.classList.toggle('noscroll', open);
-  }
-  window._drawerSet = set;
-  btn.addEventListener('click', () => set(!open));
-  bg.addEventListener('click', () => set(false));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  };
+  btn.addEventListener('click', () => window._drawerSet(!open));
+  bg.addEventListener('click', () => window._drawerSet(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') window._drawerSet(false); });
   document.querySelectorAll('.dr-item[data-go]').forEach(b => b.addEventListener('click', () => {
-    const go = b.dataset.go; set(false);
-    setTimeout(() => {
-      if (go === 'now'){ const el = document.getElementById('now'); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); return; }
-      if (go === 'next'){ const el = document.getElementById('next'); if (el && el.style.display !== 'none' && (el.textContent || '').trim()) el.scrollIntoView({behavior:'smooth', block:'center'}); else toast('Следующей раздачи пока нет'); return; }
-      if (go === 'hist'){ openHist(); const h = document.getElementById('hist'); if (h) h.scrollIntoView({behavior:'smooth'}); return; }
-      if (go === 'want' || go === 'got'){ shelfFilter = go; openHist(); syncShelfChips(); shown = SHOWN_START; render(); const h = document.getElementById('hist'); if (h) h.scrollIntoView({behavior:'smooth'}); }
-    }, 170);
+    const go = b.dataset.go;
+    window._drawerSet(false);
+    const goView = (go === 'next') ? 'home' : go;
+    setTimeout(() => { showView(goView); if (go === 'next'){ const el = document.getElementById('next'); if (el && el.style.display !== 'none' && (el.textContent || '').trim()) el.scrollIntoView({behavior:'smooth', block:'center'}); } }, 170);
   }));
   const bh = document.getElementById('brandHome');
-  if (bh) bh.addEventListener('click', e => { e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'}); });
+  if (bh) bh.addEventListener('click', e => { e.preventDefault(); showView('home'); });
 })();
+
+// ---------- ЭКРАНЫ: главная / история / хочу / забрал ----------
+function showView(v){
+  if (!['home', 'hist', 'want', 'got'].includes(v)) v = 'home';
+  const map = { home: 'vHome', hist: 'vHist', want: 'vWant', got: 'vGot' };
+  for (const k in map){ const el = document.getElementById(map[k]); if (el) el.hidden = (k !== v); }
+  document.querySelectorAll('.dr-item[data-go]').forEach(b => {
+    const g = b.dataset.go;
+    b.classList.toggle('on', g === v || (v === 'home' && g === 'home'));
+  });
+  if (v === 'hist') render();
+  if (v === 'want') renderWantPage();
+  if (v === 'got') renderGotPage();
+  try { history.replaceState(null, '', '#' + v); } catch(e){}
+  window.scrollTo({top: 0});
+}
+function shelfLast(kind){
+  const m = {};
+  for (const r of DATA){ const id = gid(r); if (shelf[kind][id]) { if (!m[id] || r.d > m[id].d) m[id] = r; } }
+  return Object.values(m).sort((a, b) => a.d < b.d ? 1 : -1);
+}
+function shelfRow(r, kind){
+  const id = gid(r);
+  const badges = (r.st ? `<span class="badge" title="Steam: доля положительных отзывов">Steam ${r.st}%</span>` : '') + (r.mc ? `<span class="badge mc" title="Metacritic из 100">MC ${r.mc}</span>` : '') + (r.ep ? `<span class="badge ep" title="Оценка в Epic из 5">★ ${r.ep}</span>` : '');
+  const meta = `<span>${fmtDate(r.d)}</span>${r.m ? '<span class="mob" title="Раздача на телефон">📱</span>' : '<span class="mob" title="Раздача на ПК">💻</span>'}${badges}`;
+  const inner = `<div class="it-main"><div class="it-t">${esc(r.t)}</div><div class="it-m">${meta}</div></div>${r.u ? '<span class="arrow">↗</span>' : ''}`;
+  const link = r.u ? `<a class="it-link" href="${esc(locate(r.u))}" target="_blank" rel="noopener">${inner}</a>` : `<div class="it-link">${inner}</div>`;
+  const act = (kind === 'want')
+    ? `<button class="act on" data-a="want" data-id="${id}" title="Убрать из «Хочу»">♥</button>`
+    : `<button class="act got on" data-a="got" data-id="${id}" title="Снять отметку">✓</button>`;
+  return `<div class="item">${link}<span class="acts">${act}</span></div>`;
+}
+function renderShelves(){ renderWantPage(); renderGotPage(); }
+function renderWantPage(){
+  const box = document.getElementById('wantList'); if (!box) return;
+  const rows = shelfLast('want');
+  const cw = shelf.cw || [];
+  const cnt = document.getElementById('wantCnt'); if (cnt) cnt.textContent = (rows.length + cw.length) ? ((rows.length + cw.length) + ' игр') : '';
+  const hIdx = titleIndex();
+  const html = rows.map(r => shelfRow(r, 'want')).concat(cw.map(c => {
+    const nm = String(c.t || '').trim(); const low = nm.toLowerCase();
+    const h = historyOf(low, hIdx);
+    const meta = h ? `<span>раздавали ${h.n} ${plural(h.n)} · посл. ${fmtDate(h.last)}</span>` : `<span>в истории раздач не найден</span>`;
+    return `<div class="item"><div class="it-link"><div class="it-main"><div class="it-t">${esc(nm)}</div><div class="it-m">${meta}</div></div></div><span class="acts"><button class="act on" data-cw="${esc(c.id)}" title="Убрать из «Хочу»">♥</button></span></div>`;
+  }));
+  box.innerHTML = html.join('');
+  const e = document.getElementById('wantEmpty'); if (e) e.style.display = html.length ? 'none' : 'block';
+}
+function renderGotPage(){
+  const box = document.getElementById('gotList'); if (!box) return;
+  const rows = shelfLast('got');
+  const cnt = document.getElementById('gotCnt'); if (cnt) cnt.textContent = rows.length ? (rows.length + ' игр') : '';
+  box.innerHTML = rows.map(r => shelfRow(r, 'got')).join('');
+  const e = document.getElementById('gotEmpty'); if (e) e.style.display = rows.length ? 'none' : 'block';
+}
+['wantList', 'gotList'].forEach(id => {
+  const el = document.getElementById(id); if (!el) return;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.act'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    if (b.dataset.cw){ shelf.cw = (shelf.cw || []).filter(x => String(x.id) !== String(b.dataset.cw)); shelfSave(); syncShelfChips(); renderShelves(); render(); checkWish(); return; }
+    shelfToggle(b.dataset.id, b.dataset.a);
+  });
+});
+window.addEventListener('hashchange', () => { const h = (location.hash || '').replace('#', ''); if (h) showView(h); });
 
 // ---------- НАСТРОЙКИ / О ПРИЛОЖЕНИИ ----------
 (function(){
@@ -851,7 +926,6 @@ document.getElementById('xferLoad').addEventListener('click', () => {
     if (l) l.classList.toggle('on', listView === 'list');
     if (c) c.classList.toggle('on', listView === 'cards');
   }
-  window._syncViewSeg = syncViewSeg;
   document.getElementById('drSettings').addEventListener('click', () => { window._drawerSet(false); syncViewSeg(); setM.style.display = 'flex'; });
   document.getElementById('drAbout').addEventListener('click', () => { window._drawerSet(false); aboutM.style.display = 'flex'; });
   document.getElementById('setClose').addEventListener('click', () => { setM.style.display = 'none'; });
@@ -861,6 +935,7 @@ document.getElementById('xferLoad').addEventListener('click', () => {
   document.getElementById('setCards').addEventListener('click', () => { if (listView !== 'cards'){ listView = 'cards'; try{localStorage.setItem('epicView', listView);}catch(e){} setViewBtn(); render(); syncViewSeg(); } });
   [setM, aboutM].forEach(m => m.addEventListener('click', e => { if (e.target === m) m.style.display = 'none'; }));
 })();
+
 
 </script>
 </body>
