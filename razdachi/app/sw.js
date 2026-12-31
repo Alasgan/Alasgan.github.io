@@ -1,6 +1,6 @@
 // Service worker «Эпические раздачи» — GitHub Pages копия приложения (/razdachi/app/)
 // Оболочка — в epic-gh-shell, данные — в epic-gh-data (переживают обновления SW).
-const VER = 'epic-gh-shell';
+const VER = 'epic-gh-shell-v2';
 const DATA = 'epic-gh-data';
 const BASE = new URL('./', self.location).pathname;   // /razdachi/app/
 const SHELL = [
