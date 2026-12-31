@@ -185,6 +185,7 @@ html[data-theme="classic"] .btn{background:var(--acc);box-shadow:none}
 .badge.n{background:rgba(255,92,126,.14);color:#ff8b9c}
 .badge.n.rep{background:rgba(255,196,92,.14);color:#ffcf6e}
 .badge.n.free{background:rgba(92,255,157,.12);color:var(--ok)}
+.badge.a{background:rgba(201,212,230,.12);color:#c9d4e6}
 .mob{font-size:11px;opacity:.8}
 .arrow{flex:none;color:var(--c1);font-size:15px;opacity:.8}
 .empty{color:var(--muted);padding:16px 2px;font-size:14px;display:none}
@@ -455,7 +456,7 @@ async function loadHistory(){
     const d = await r.json();
     if (!Array.isArray(d) || !d.length) throw new Error('empty history');
     DATA = d;
-    document.getElementById('total').textContent = DATA.length + ' записей с 2018 года';
+    document.getElementById('total').textContent = DATA.reduce((n,r)=>n+(r.a?0:1),0) + ' игр из ' + DATA.length + ' записи с 2018 года';
     shelfMigrate();
     buildFilters(); buildChips(); render(); renderShelves(); checkWish();
     if (nowData) renderNow();
@@ -507,6 +508,7 @@ let shelf = { got: {}, want: {}, cw: [] };
 const HASH = s => { let h = 2166136261; for (let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h>>>0).toString(36); };
 const tkey = s => String(s || '').toLowerCase().replace(/[®™©]/g, '').replace(/ё/g, 'е').replace(/[’'`]/g, "'").replace(/\s+/g, ' ').trim();
 const gid = r => tkey(r.t);  // одна игра = одна галочка, даже если раздавали несколько раз
+const ADDON_BADGE = '<span class="badge a" title="Набор/дополнение к бесплатной игре — не отдельная игра">набор</span>';
 const TGC = (tg && tg.CloudStorage && tg.initData) ? tg.CloudStorage : null;  // вне Telegram — только localStorage
 function shelfMerge(a, b){
   const m = { got: {}, want: {}, cw: [] };
@@ -655,7 +657,7 @@ function render(){
   const htmlArr = rows.slice(0, shown).map(r => {
     const badges = (r.st ? `<span class="badge" title="Рейтинг SteamDB: доля положительных отзывов, % (не количество отзывов)">Steam ${r.st}%</span>` : '') + (r.mc ? `<span class="badge mc" title="Metacritic: средний балл прессы из 100">MC ${r.mc}</span>` : '') + (r.ep ? `<span class="badge ep" title="Рейтинг Epic Games Store: средняя оценка игроков, из 5">★ ${r.ep}</span>` : '');
     const note = r.n ? (() => { const rep = r.n.indexOf('перевып') === 0, fr = r.n.indexOf('бесплатно') === 0; const ttl = rep ? 'Игра перевыпущена — ссылка ведёт на новую версию' : (fr ? 'Долгая акция: бесплатно целый год, а не недельный слот' : 'Больше не продаётся в Epic Games Store'); return `<span class="badge n${rep ? ' rep' : (fr ? ' free' : '')}" title="${ttl}">${esc(r.n)}</span>`; })() : '';
-    const meta = `<span>${fmtDate(r.d)}</span>${r.m ? '<span class="mob" title="Раздача на телефон">📱</span>' : '<span class="mob" title="Раздача на ПК">💻</span>'}${note}${badges}`;
+    const meta = `<span>${fmtDate(r.d)}</span>${r.m ? '<span class="mob" title="Раздача на телефон">📱</span>' : '<span class="mob" title="Раздача на ПК">💻</span>'}${r.a ? ADDON_BADGE : ''}${note}${badges}`;
     const id = gid(r);
     const acts = `<span class="acts"><button class="act${shelf.want[id] ? ' on' : ''}" data-a="want" data-id="${id}" title="Хочу" aria-label="Хочу">♥</button><button class="act got${shelf.got[id] ? ' on' : ''}" data-a="got" data-id="${id}" title="Забрал" aria-label="Забрал">✓</button></span>`;
     if (listView === 'cards'){
@@ -895,7 +897,7 @@ function shelfRow(r, kind){
   const id = gid(r);
   const badges = (r.st ? `<span class="badge" title="Steam: доля положительных отзывов">Steam ${r.st}%</span>` : '') + (r.mc ? `<span class="badge mc" title="Metacritic из 100">MC ${r.mc}</span>` : '') + (r.ep ? `<span class="badge ep" title="Оценка в Epic из 5">★ ${r.ep}</span>` : '');
   const note = r.n ? (() => { const rep = r.n.indexOf('перевып') === 0, fr = r.n.indexOf('бесплатно') === 0; const ttl = rep ? 'Игра перевыпущена — ссылка ведёт на новую версию' : (fr ? 'Долгая акция: бесплатно целый год, а не недельный слот' : 'Больше не продаётся в Epic Games Store'); return `<span class="badge n${rep ? ' rep' : (fr ? ' free' : '')}" title="${ttl}">${esc(r.n)}</span>`; })() : '';
-  const meta = `<span>${fmtDate(r.d)}</span>${r.m ? '<span class="mob" title="Раздача на телефон">📱</span>' : '<span class="mob" title="Раздача на ПК">💻</span>'}${note}${badges}`;
+  const meta = `<span>${fmtDate(r.d)}</span>${r.m ? '<span class="mob" title="Раздача на телефон">📱</span>' : '<span class="mob" title="Раздача на ПК">💻</span>'}${r.a ? ADDON_BADGE : ''}${note}${badges}`;
   const inner = `<div class="it-main"><div class="it-t">${esc(r.t)}</div><div class="it-m">${meta}</div></div>${r.u ? '<span class="arrow">↗</span>' : ''}`;
   const link = r.u ? `<a class="it-link" href="${esc(locate(r.u, r))}" target="_blank" rel="noopener">${inner}</a>` : `<div class="it-link">${inner}</div>`;
   const act = (kind === 'want')
