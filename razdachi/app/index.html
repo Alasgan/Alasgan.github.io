@@ -794,10 +794,19 @@ document.getElementById('xferClear').addEventListener('click', () => {
   const ta = document.getElementById('xferText'); ta.value = ''; ta.focus();
   toast('Поле очищено — полка сохранена');
 });
-document.getElementById('xferLoad').addEventListener('click', () => {
+async function shelfDecode(txt){
+  if (txt.slice(0,3) !== 'PZ:') return JSON.parse(txt);
+  const b64 = txt.slice(3).replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b64); const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const ds = new DecompressionStream('deflate');
+  const plain = await new Response(new Blob([u8]).stream().pipeThrough(ds)).text();
+  return JSON.parse(plain);
+}
+document.getElementById('xferLoad').addEventListener('click', async () => {
   const txt = (document.getElementById('xferText').value || '').trim();
   try {
-    const inc = JSON.parse(txt);
+    const inc = await shelfDecode(txt);
     shelf = shelfMerge(shelf, inc);
     shelfMigrate();
     shelfSave(); syncShelfChips(); render(); renderShelves(); checkWish();
