@@ -456,7 +456,7 @@ async function loadHistory(){
     const d = await r.json();
     if (!Array.isArray(d) || !d.length) throw new Error('empty history');
     DATA = d;
-    document.getElementById('total').textContent = DATA.reduce((n,r)=>n+(r.a?0:1),0) + ' игр из ' + DATA.length + ' записи с 2018 года';
+    document.getElementById('total').textContent = DATA.length + ' игр с 2018 года';
     shelfMigrate();
     buildFilters(); buildChips(); render(); renderShelves(); checkWish();
     if (nowData) renderNow();
