@@ -537,7 +537,9 @@ function shelfToggle(id, kind){
   if (!was) shelf[kind][id] = 1;
   shelfSave(); syncShelfChips(); render(); renderShelves(); checkWish();
 }
-const nGot = () => Object.keys(shelf.got).length, nWant = () => Object.keys(shelf.want).length + ((shelf.cw || []).length);
+const addonIdSet = () => new Set(DATA.filter(r => r.a).map(r => gid(r)));
+const nGot = () => { const ad = addonIdSet(); return Object.keys(shelf.got).filter(k => !ad.has(k)).length; };
+const nWant = () => { const ad = addonIdSet(); return Object.keys(shelf.want).filter(k => !ad.has(k)).length + ((shelf.cw || []).length); };
 let _migMap = null;
 function shelfMigrate(){
   // старые ключи были HASH(дата|название) — переводим на ключ по названию и склеиваем дубли
@@ -910,7 +912,7 @@ function renderWantPage(){
   const box = document.getElementById('wantList'); if (!box) return;
   const rows = shelfLast('want');
   const cw = shelf.cw || [];
-  const cnt = document.getElementById('wantCnt'); if (cnt) cnt.textContent = (rows.length + cw.length) ? ((rows.length + cw.length) + ' игр') : '';
+  const cnt = document.getElementById('wantCnt'); const wn = rows.filter(r => !r.a).length + cw.length; if (cnt) cnt.textContent = wn ? (wn + ' игр') : '';
   const hIdx = titleIndex();
   const html = rows.map(r => shelfRow(r, 'want')).concat(cw.map(c => {
     const nm = String(c.t || '').trim(); const low = nm.toLowerCase();
@@ -924,7 +926,7 @@ function renderWantPage(){
 function renderGotPage(){
   const box = document.getElementById('gotList'); if (!box) return;
   const rows = shelfLast('got');
-  const cnt = document.getElementById('gotCnt'); if (cnt) cnt.textContent = rows.length ? (rows.length + ' игр') : '';
+  const cnt = document.getElementById('gotCnt'); const gn = rows.filter(r => !r.a).length; if (cnt) cnt.textContent = gn ? (gn + ' игр') : '';
   box.innerHTML = rows.map(r => shelfRow(r, 'got')).join('');
   const e = document.getElementById('gotEmpty'); if (e) e.style.display = rows.length ? 'none' : 'block';
 }
